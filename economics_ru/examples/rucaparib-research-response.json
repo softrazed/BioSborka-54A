@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "draft": {
+    "schema_version": 1,
+    "candidate_id": "rucaparib",
+    "candidate_name": "Рукапариб · Rubraca",
+    "cohort_id": "ru-mcrpc-brca-after-ar-directed-therapy",
+    "cohort_label": "Взрослые с BRCA-мутированным мКРРПЖ после терапии, направленной на андрогенный рецептор",
+    "forecast_year": 2028,
+    "eligible_patients_by_month": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50
+    ],
+    "access_share": 0.5,
+    "duration_months": 7,
+    "dose_unit_label": "таблетка по 300 мг",
+    "dose_units": 2,
+    "administrations_per_month": 60,
+    "scenarios": {
+      "low": {
+        "launch_month": "2028-07",
+        "prescription_share": 0.1,
+        "net_price_per_pack_rub": 80000
+      },
+      "base": {
+        "launch_month": "2028-04",
+        "prescription_share": 0.2,
+        "net_price_per_pack_rub": 120000
+      },
+      "high": {
+        "launch_month": "2028-01",
+        "prescription_share": 0.3,
+        "net_price_per_pack_rub": 160000
+      }
+    },
+    "sources": {
+      "fda-approval-2025": {
+        "title": "FDA · одобрение рукапариба при BRCA-мутированном мКРРПЖ",
+        "locator": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-regular-approval-rucaparib-metastatic-castration-resistant-prostate-cancer",
+        "event_date": "2025-12-17"
+      },
+      "nct:NCT02975934": {
+        "title": "A Study of Rucaparib Versus Physician's Choice of Therapy in Participants With Metastatic Castration-resistant Prostate Cancer and Homologous Recombination Gene Deficiency",
+        "locator": "https://clinicaltrials.gov/study/NCT02975934",
+        "event_date": null,
+        "publication_date": "2016-11-29",
+        "retrieved_date": "2026-11-27"
+      },
+      "dailymed:0295d202-1cfe-7659-e063-6294a90a476e": {
+        "title": "RUBRACA (RUCAPARIB) TABLET, FILM COATED [PHARMAAND GMBH]",
+        "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0295d202-1cfe-7659-e063-6294a90a476e",
+        "event_date": null,
+        "publication_date": "2026-10-19",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:35750683": {
+        "title": "Targeting signaling pathways in prostate cancer: mechanisms and clinical trials.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/35750683/",
+        "event_date": null,
+        "publication_date": "2022-06-24",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:36795891": {
+        "title": "Rucaparib or Physician's Choice in Metastatic Prostate Cancer.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/36795891/",
+        "event_date": null,
+        "publication_date": "2023-02-16",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:37277275": {
+        "title": "Rucaparib for the Treatment of Metastatic Castration-resistant Prostate Cancer Associated with a DNA Damage Repair Gene Alteration: Final Results from the Phase 2 TRITON2 Study.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/37277275/",
+        "event_date": null,
+        "publication_date": "2023-06-03",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:37969378": {
+        "title": "Rucaparib for metastatic castration-resistant prostate cancer: did TRITON3 deliver a trifecta?",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/37969378/",
+        "event_date": null,
+        "publication_date": "2023-10-03",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:28247266": {
+        "title": "Rucaparib: First Global Approval.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/28247266/",
+        "event_date": null,
+        "publication_date": null,
+        "retrieved_date": "2026-11-27"
+      }
+    },
+    "evidence": {
+      "cohort_label": {
+        "status": "sourced",
+        "source_ids": [
+          "fda-approval-2025"
+        ]
+      },
+      "dose_units": {
+        "status": "sourced",
+        "source_ids": [
+          "fda-approval-2025"
+        ]
+      },
+      "eligible_patients_by_month": {
+        "status": "assumption",
+        "note": "Условные 600 пациентов в год для тестового сценария."
+      },
+      "duration_months": {
+        "status": "assumption",
+        "note": "Фиксированная длительность для демонстрации."
+      },
+      "administrations_per_month": {
+        "status": "assumption",
+        "source_ids": [
+          "fda-approval-2025"
+        ],
+        "note": "Два приёма в день, пересчитанные на условный 30-дневный месяц."
+      },
+      "forecast_year": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "access_share": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.low.launch_month": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.low.prescription_share": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.low.net_price_per_pack_rub": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.base.launch_month": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.base.prescription_share": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.base.net_price_per_pack_rub": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.high.launch_month": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.high.prescription_share": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.high.net_price_per_pack_rub": {
+        "status": "assumption",
+        "note": "Значение передано в параметрах исследования."
+      },
+      "units_per_pack": {
+        "status": "assumption",
+        "source_ids": [
+          "dailymed:0295d202-1cfe-7659-e063-6294a90a476e"
+        ],
+        "note": "Для сценария РФ явно выбрана упаковка США NDC 82154-0785-1."
+      }
+    },
+    "units_per_pack": 60
+  },
+  "findings": [
+    {
+      "kind": "clinical_trial",
+      "source_id": "nct:NCT02975934",
+      "source": {
+        "title": "A Study of Rucaparib Versus Physician's Choice of Therapy in Participants With Metastatic Castration-resistant Prostate Cancer and Homologous Recombination Gene Deficiency",
+        "locator": "https://clinicaltrials.gov/study/NCT02975934",
+        "event_date": null,
+        "publication_date": "2016-11-29",
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "nct_id": "NCT02975934",
+        "matched_interventions": [
+          "Rucaparib"
+        ],
+        "conditions": [
+          "Metastatic Castration Resistant Prostate Cancer"
+        ],
+        "phases": [
+          "PHASE3"
+        ],
+        "last_update_posted": "2025-07-25",
+        "cohort_match": "requires_review"
+      }
+    },
+    {
+      "kind": "market_packages",
+      "source_id": "dailymed:0295d202-1cfe-7659-e063-6294a90a476e",
+      "source": {
+        "title": "RUBRACA (RUCAPARIB) TABLET, FILM COATED [PHARMAAND GMBH]",
+        "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0295d202-1cfe-7659-e063-6294a90a476e",
+        "event_date": null,
+        "publication_date": "2026-10-19",
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "country": "US",
+        "spl_set_id": "0295d202-1cfe-7659-e063-6294a90a476e",
+        "packages": [
+          {
+            "ndc": "82154-0783-1",
+            "strength": "200 mg",
+            "dose_unit": "tablet",
+            "units_per_pack": 60,
+            "descriptions": [
+              "60  in 1 BOTTLE"
+            ]
+          },
+          {
+            "ndc": "82154-0785-1",
+            "strength": "300 mg",
+            "dose_unit": "tablet",
+            "units_per_pack": 60,
+            "descriptions": [
+              "60  in 1 BOTTLE"
+            ]
+          },
+          {
+            "ndc": "82154-0784-1",
+            "strength": "250 mg",
+            "dose_unit": "tablet",
+            "units_per_pack": 60,
+            "descriptions": [
+              "60  in 1 BOTTLE"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "publication_lead",
+      "source_id": "pmid:35750683",
+      "source": {
+        "title": "Targeting signaling pathways in prostate cancer: mechanisms and clinical trials.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/35750683/",
+        "event_date": null,
+        "publication_date": "2022-06-24",
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "pmid": "35750683",
+        "journal": "Signal transduction and targeted therapy",
+        "cohort_match": "requires_review"
+      }
+    },
+    {
+      "kind": "publication_lead",
+      "source_id": "pmid:36795891",
+      "source": {
+        "title": "Rucaparib or Physician's Choice in Metastatic Prostate Cancer.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/36795891/",
+        "event_date": null,
+        "publication_date": "2023-02-16",
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "pmid": "36795891",
+        "journal": "The New England journal of medicine",
+        "cohort_match": "requires_review"
+      }
+    },
+    {
+      "kind": "publication_lead",
+      "source_id": "pmid:37277275",
+      "source": {
+        "title": "Rucaparib for the Treatment of Metastatic Castration-resistant Prostate Cancer Associated with a DNA Damage Repair Gene Alteration: Final Results from the Phase 2 TRITON2 Study.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/37277275/",
+        "event_date": null,
+        "publication_date": "2023-06-03",
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "pmid": "37277275",
+        "journal": "European urology",
+        "cohort_match": "requires_review"
+      }
+    },
+    {
+      "kind": "publication_lead",
+      "source_id": "pmid:37969378",
+      "source": {
+        "title": "Rucaparib for metastatic castration-resistant prostate cancer: did TRITON3 deliver a trifecta?",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/37969378/",
+        "event_date": null,
+        "publication_date": "2023-10-03",
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "pmid": "37969378",
+        "journal": "Translational cancer research",
+        "cohort_match": "requires_review"
+      }
+    },
+    {
+      "kind": "publication_lead",
+      "source_id": "pmid:28247266",
+      "source": {
+        "title": "Rucaparib: First Global Approval.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/28247266/",
+        "event_date": null,
+        "publication_date": null,
+        "retrieved_date": "2026-11-27"
+      },
+      "data": {
+        "pmid": "28247266",
+        "journal": "Drugs",
+        "cohort_match": "requires_review"
+      }
+    }
+  ],
+  "source_checks": {
+    "clinicaltrials": {
+      "status": "found",
+      "count": 1,
+      "note": ""
+    },
+    "dailymed": {
+      "status": "found",
+      "count": 1,
+      "note": ""
+    },
+    "pubmed": {
+      "status": "found",
+      "count": 5,
+      "note": ""
+    },
+    "routerai": {
+      "status": "skipped",
+      "count": 0,
+      "note": "Веб-поиск выключен в запросе."
+    }
+  },
+  "blocking_fields": {},
+  "web_summary": null,
+  "result": {
+    "schema_version": 1,
+    "candidate_id": "rucaparib",
+    "candidate_name": "Рукапариб · Rubraca",
+    "cohort_id": "ru-mcrpc-brca-after-ar-directed-therapy",
+    "cohort_label": "Взрослые с BRCA-мутированным мКРРПЖ после терапии, направленной на андрогенный рецептор",
+    "forecast_year": 2028,
+    "pack_schedule_per_patient": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "scenarios": {
+      "low": {
+        "launch_month": "2028-07",
+        "annual": {
+          "eligible_patients": 600,
+          "accessible_patients": 300,
+          "new_patients": 15,
+          "packs": 105,
+          "continuing_patient_months": 37.5,
+          "active_patient_months": 52.5,
+          "carry_in_patients": 0,
+          "treated_patients": 15,
+          "net_revenue_rub": "8400000.00"
+        },
+        "months": [
+          {
+            "month": "2028-01",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-02",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-03",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-04",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-05",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-06",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-07",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 2.5,
+            "continuing_patients": 0,
+            "active_patients": 2.5,
+            "packs": 5,
+            "net_revenue_rub": "400000.00"
+          },
+          {
+            "month": "2028-08",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 2.5,
+            "continuing_patients": 2.5,
+            "active_patients": 5,
+            "packs": 10,
+            "net_revenue_rub": "800000.00"
+          },
+          {
+            "month": "2028-09",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 2.5,
+            "continuing_patients": 5,
+            "active_patients": 7.5,
+            "packs": 15,
+            "net_revenue_rub": "1200000.00"
+          },
+          {
+            "month": "2028-10",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 2.5,
+            "continuing_patients": 7.5,
+            "active_patients": 10,
+            "packs": 20,
+            "net_revenue_rub": "1600000.00"
+          },
+          {
+            "month": "2028-11",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 2.5,
+            "continuing_patients": 10,
+            "active_patients": 12.5,
+            "packs": 25,
+            "net_revenue_rub": "2000000.00"
+          },
+          {
+            "month": "2028-12",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 2.5,
+            "continuing_patients": 12.5,
+            "active_patients": 15,
+            "packs": 30,
+            "net_revenue_rub": "2400000.00"
+          }
+        ]
+      },
+      "base": {
+        "launch_month": "2028-04",
+        "annual": {
+          "eligible_patients": 600,
+          "accessible_patients": 300,
+          "new_patients": 45,
+          "packs": 420,
+          "continuing_patient_months": 165,
+          "active_patient_months": 210,
+          "carry_in_patients": 0,
+          "treated_patients": 45,
+          "net_revenue_rub": "50400000.00"
+        },
+        "months": [
+          {
+            "month": "2028-01",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-02",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-03",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 0,
+            "continuing_patients": 0,
+            "active_patients": 0,
+            "packs": 0,
+            "net_revenue_rub": "0.00"
+          },
+          {
+            "month": "2028-04",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 0,
+            "active_patients": 5,
+            "packs": 10,
+            "net_revenue_rub": "1200000.00"
+          },
+          {
+            "month": "2028-05",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 5,
+            "active_patients": 10,
+            "packs": 20,
+            "net_revenue_rub": "2400000.00"
+          },
+          {
+            "month": "2028-06",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 10,
+            "active_patients": 15,
+            "packs": 30,
+            "net_revenue_rub": "3600000.00"
+          },
+          {
+            "month": "2028-07",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 15,
+            "active_patients": 20,
+            "packs": 40,
+            "net_revenue_rub": "4800000.00"
+          },
+          {
+            "month": "2028-08",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 20,
+            "active_patients": 25,
+            "packs": 50,
+            "net_revenue_rub": "6000000.00"
+          },
+          {
+            "month": "2028-09",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 25,
+            "active_patients": 30,
+            "packs": 60,
+            "net_revenue_rub": "7200000.00"
+          },
+          {
+            "month": "2028-10",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 30,
+            "active_patients": 35,
+            "packs": 70,
+            "net_revenue_rub": "8400000.00"
+          },
+          {
+            "month": "2028-11",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 30,
+            "active_patients": 35,
+            "packs": 70,
+            "net_revenue_rub": "8400000.00"
+          },
+          {
+            "month": "2028-12",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 5,
+            "continuing_patients": 30,
+            "active_patients": 35,
+            "packs": 70,
+            "net_revenue_rub": "8400000.00"
+          }
+        ]
+      },
+      "high": {
+        "launch_month": "2028-01",
+        "annual": {
+          "eligible_patients": 600,
+          "accessible_patients": 300,
+          "new_patients": 90,
+          "packs": 945,
+          "continuing_patient_months": 382.5,
+          "active_patient_months": 472.5,
+          "carry_in_patients": 0,
+          "treated_patients": 90,
+          "net_revenue_rub": "151200000.00"
+        },
+        "months": [
+          {
+            "month": "2028-01",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 0,
+            "active_patients": 7.5,
+            "packs": 15,
+            "net_revenue_rub": "2400000.00"
+          },
+          {
+            "month": "2028-02",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 7.5,
+            "active_patients": 15,
+            "packs": 30,
+            "net_revenue_rub": "4800000.00"
+          },
+          {
+            "month": "2028-03",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 15,
+            "active_patients": 22.5,
+            "packs": 45,
+            "net_revenue_rub": "7200000.00"
+          },
+          {
+            "month": "2028-04",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 22.5,
+            "active_patients": 30,
+            "packs": 60,
+            "net_revenue_rub": "9600000.00"
+          },
+          {
+            "month": "2028-05",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 30,
+            "active_patients": 37.5,
+            "packs": 75,
+            "net_revenue_rub": "12000000.00"
+          },
+          {
+            "month": "2028-06",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 37.5,
+            "active_patients": 45,
+            "packs": 90,
+            "net_revenue_rub": "14400000.00"
+          },
+          {
+            "month": "2028-07",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 45,
+            "active_patients": 52.5,
+            "packs": 105,
+            "net_revenue_rub": "16800000.00"
+          },
+          {
+            "month": "2028-08",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 45,
+            "active_patients": 52.5,
+            "packs": 105,
+            "net_revenue_rub": "16800000.00"
+          },
+          {
+            "month": "2028-09",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 45,
+            "active_patients": 52.5,
+            "packs": 105,
+            "net_revenue_rub": "16800000.00"
+          },
+          {
+            "month": "2028-10",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 45,
+            "active_patients": 52.5,
+            "packs": 105,
+            "net_revenue_rub": "16800000.00"
+          },
+          {
+            "month": "2028-11",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 45,
+            "active_patients": 52.5,
+            "packs": 105,
+            "net_revenue_rub": "16800000.00"
+          },
+          {
+            "month": "2028-12",
+            "eligible_patients": 50,
+            "accessible_patients": 25,
+            "new_patients": 7.5,
+            "continuing_patients": 45,
+            "active_patients": 52.5,
+            "packs": 105,
+            "net_revenue_rub": "16800000.00"
+          }
+        ]
+      }
+    },
+    "sources": {
+      "fda-approval-2025": {
+        "title": "FDA · одобрение рукапариба при BRCA-мутированном мКРРПЖ",
+        "locator": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-regular-approval-rucaparib-metastatic-castration-resistant-prostate-cancer",
+        "event_date": "2025-12-17",
+        "publication_date": null,
+        "retrieved_date": null
+      },
+      "nct:NCT02975934": {
+        "title": "A Study of Rucaparib Versus Physician's Choice of Therapy in Participants With Metastatic Castration-resistant Prostate Cancer and Homologous Recombination Gene Deficiency",
+        "locator": "https://clinicaltrials.gov/study/NCT02975934",
+        "event_date": null,
+        "publication_date": "2016-11-29",
+        "retrieved_date": "2026-11-27"
+      },
+      "dailymed:0295d202-1cfe-7659-e063-6294a90a476e": {
+        "title": "RUBRACA (RUCAPARIB) TABLET, FILM COATED [PHARMAAND GMBH]",
+        "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0295d202-1cfe-7659-e063-6294a90a476e",
+        "event_date": null,
+        "publication_date": "2026-10-19",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:35750683": {
+        "title": "Targeting signaling pathways in prostate cancer: mechanisms and clinical trials.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/35750683/",
+        "event_date": null,
+        "publication_date": "2022-06-24",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:36795891": {
+        "title": "Rucaparib or Physician's Choice in Metastatic Prostate Cancer.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/36795891/",
+        "event_date": null,
+        "publication_date": "2023-02-16",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:37277275": {
+        "title": "Rucaparib for the Treatment of Metastatic Castration-resistant Prostate Cancer Associated with a DNA Damage Repair Gene Alteration: Final Results from the Phase 2 TRITON2 Study.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/37277275/",
+        "event_date": null,
+        "publication_date": "2023-06-03",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:37969378": {
+        "title": "Rucaparib for metastatic castration-resistant prostate cancer: did TRITON3 deliver a trifecta?",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/37969378/",
+        "event_date": null,
+        "publication_date": "2023-10-03",
+        "retrieved_date": "2026-11-27"
+      },
+      "pmid:28247266": {
+        "title": "Rucaparib: First Global Approval.",
+        "locator": "https://pubmed.ncbi.nlm.nih.gov/28247266/",
+        "event_date": null,
+        "publication_date": null,
+        "retrieved_date": "2026-11-27"
+      }
+    },
+    "evidence": {
+      "cohort_label": {
+        "status": "sourced",
+        "source_ids": [
+          "fda-approval-2025"
+        ],
+        "note": ""
+      },
+      "forecast_year": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "eligible_patients_by_month": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Условные 600 пациентов в год для тестового сценария."
+      },
+      "access_share": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "duration_months": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Фиксированная длительность для демонстрации."
+      },
+      "dose_units": {
+        "status": "sourced",
+        "source_ids": [
+          "fda-approval-2025"
+        ],
+        "note": ""
+      },
+      "administrations_per_month": {
+        "status": "assumption",
+        "source_ids": [
+          "fda-approval-2025"
+        ],
+        "note": "Два приёма в день, пересчитанные на условный 30-дневный месяц."
+      },
+      "units_per_pack": {
+        "status": "assumption",
+        "source_ids": [
+          "dailymed:0295d202-1cfe-7659-e063-6294a90a476e"
+        ],
+        "note": "Для сценария РФ явно выбрана упаковка США NDC 82154-0785-1."
+      },
+      "scenarios.low.launch_month": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.low.prescription_share": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.low.net_price_per_pack_rub": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.base.launch_month": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.base.prescription_share": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.base.net_price_per_pack_rub": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.high.launch_month": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.high.prescription_share": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      },
+      "scenarios.high.net_price_per_pack_rub": {
+        "status": "assumption",
+        "source_ids": [],
+        "note": "Значение передано в параметрах исследования."
+      }
+    }
+  }
+}

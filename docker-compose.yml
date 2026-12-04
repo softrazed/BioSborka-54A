@@ -1,0 +1,48 @@
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    env_file: .env
+    volumes:
+      - radar_data:/app/data
+    ports:
+      - "8000:8000"
+
+  ui:
+    build: .
+    restart: unless-stopped
+    command: >
+      streamlit run ui/app.py
+      --server.port 8501
+      --server.address 0.0.0.0
+      --server.headless true
+    env_file: .env
+    volumes:
+      - radar_data:/app/data
+    ports:
+      - "8501:8501"
+
+  cron:
+    # Обновление радара каждые 6 часов (инкрементально, срезы датированы)
+    build: .
+    restart: unless-stopped
+    command: >
+      sh -c "while true; do
+        python -m collectors.collect_clinicaltrials --mode incremental;
+        sleep 21600;
+      done"
+    env_file: .env
+    volumes:
+      - radar_data:/app/data
+
+  # Опционально (добавить при появлении домена): nginx + certbot
+  # nginx:
+  #   image: nginx:alpine
+  #   ports: ["80:80", "443:443"]
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+  #   depends_on: [api, ui]
+
+volumes:
+  radar_data:

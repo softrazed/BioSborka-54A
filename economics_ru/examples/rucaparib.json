@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "candidate_id": "rucaparib",
+  "candidate_name": "Рукапариб · Rubraca",
+  "cohort_id": "ru-mcrpc-brca-after-ar-directed-therapy",
+  "cohort_label": "Взрослые с метастатическим кастрационно-резистентным раком предстательной железы и патогенной мутацией BRCA после терапии, направленной на андрогенный рецептор",
+  "forecast_year": 2028,
+  "eligible_patients_by_month": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+  "access_share": 0.5,
+  "duration_months": 7,
+  "dose_unit_label": "таблетка по 300 мг",
+  "dose_units": 2,
+  "administrations_per_month": 60,
+  "units_per_pack": 60,
+  "scenarios": {
+    "low": {"launch_month": "2028-07", "prescription_share": 0.1, "net_price_per_pack_rub": 80000},
+    "base": {"launch_month": "2028-04", "prescription_share": 0.2, "net_price_per_pack_rub": 120000},
+    "high": {"launch_month": "2028-01", "prescription_share": 0.3, "net_price_per_pack_rub": 160000}
+  },
+  "sources": {
+    "fda-approval-2025": {
+      "title": "FDA · одобрение рукапариба при BRCA-мутированном мКРРПЖ",
+      "locator": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-regular-approval-rucaparib-metastatic-castration-resistant-prostate-cancer",
+      "event_date": "2025-12-17",
+      "publication_date": null,
+      "retrieved_date": "2026-11-26"
+    },
+    "dailymed-rubraca": {
+      "title": "DailyMed · инструкция Rubraca, разделы 2.2, 6.1 и 16",
+      "locator": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0295d202-1cfe-7659-e063-6294a90a476e&audience=consumer",
+      "event_date": null,
+      "publication_date": "2026-10-19",
+      "retrieved_date": "2026-11-27"
+    },
+    "iarc-gco-russia": {
+      "title": "IARC Global Cancer Observatory · Российская Федерация",
+      "locator": "https://gco.iarc.who.int/today/en/fact-sheets-populations/643/russian-federation",
+      "event_date": null,
+      "publication_date": null,
+      "retrieved_date": "2026-11-27"
+    }
+  },
+  "evidence": {
+    "cohort_label": {"status": "sourced", "source_ids": ["fda-approval-2025"], "note": "Американское показание от 17.12.2025. Включает герминальный и/или соматический вариант."},
+    "forecast_year": {"status": "assumption", "note": "Условный год финансового прогноза."},
+    "eligible_patients_by_month": {"status": "assumption", "source_ids": ["iarc-gco-russia"], "note": "50 пациентов в месяц (600 в год) — сценарное допущение. Общая заболеваемость IARC не показывает численность узкой BRCA-когорты и в расчёт не входит."},
+    "access_share": {"status": "assumption", "note": "Условная доля пациентов с доступом к терапии. Требуются данные о тестировании BRCA, финансировании и доступности."},
+    "duration_months": {"status": "assumption", "source_ids": ["dailymed-rubraca"], "note": "Условный фиксированный курс в семь месяцев. Ориентир — медиана 6,5 месяца в TRITON2. Это не средняя длительность в российской практике."},
+    "dose_units": {"status": "sourced", "source_ids": ["fda-approval-2025", "dailymed-rubraca"], "note": "В инструкции США разовая стартовая доза составляет 600 мг, две таблетки по 300 мг."},
+    "administrations_per_month": {"status": "assumption", "source_ids": ["fda-approval-2025", "dailymed-rubraca"], "note": "Два приёма в сутки по инструкции × условные 30 дней в месяце. Перерывы и снижение дозы в этом сценарии не учтены."},
+    "units_per_pack": {"status": "assumption", "source_ids": ["dailymed-rubraca"], "note": "В модель РФ перенесена упаковка США: 60 таблеток по 300 мг, NDC 82154-0785-1. Российская упаковка не подтверждена."},
+    "scenarios.low.launch_month": {"status": "assumption", "note": "Условный месяц запуска в РФ. Дата регистрации и статус прав в это допущение не заложены."},
+    "scenarios.low.prescription_share": {"status": "assumption", "note": "Условная доля назначений среди пациентов с доступом."},
+    "scenarios.low.net_price_per_pack_rub": {"status": "assumption", "note": "Условная чистая цена компании за упаковку. Фактическая российская цена не использована."},
+    "scenarios.base.launch_month": {"status": "assumption", "note": "Условный месяц запуска в РФ. Дата регистрации и статус прав в это допущение не заложены."},
+    "scenarios.base.prescription_share": {"status": "assumption", "note": "Условная доля назначений среди пациентов с доступом."},
+    "scenarios.base.net_price_per_pack_rub": {"status": "assumption", "note": "Условная чистая цена компании за упаковку. Фактическая российская цена не использована."},
+    "scenarios.high.launch_month": {"status": "assumption", "note": "Условный месяц запуска в РФ. Дата регистрации и статус прав в это допущение не заложены."},
+    "scenarios.high.prescription_share": {"status": "assumption", "note": "Условная доля назначений среди пациентов с доступом."},
+    "scenarios.high.net_price_per_pack_rub": {"status": "assumption", "note": "Условная чистая цена компании за упаковку. Фактическая российская цена не использована."}
+  }
+}

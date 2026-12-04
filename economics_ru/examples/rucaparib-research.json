@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "dossier": {
+    "candidate_id": "rucaparib",
+    "candidate_name": "Рукапариб · Rubraca",
+    "ingredient": "rucaparib",
+    "aliases": ["Rubraca", "rucaparib camsylate"],
+    "cohort_id": "ru-mcrpc-brca-after-ar-directed-therapy",
+    "cohort_label": "Взрослые с BRCA-мутированным мКРРПЖ после терапии, направленной на андрогенный рецептор",
+    "condition_query": "prostate cancer",
+    "trial_ids": ["NCT02975934"],
+    "reference_pack_ndc": "82154-0785-1"
+  },
+  "parameters": {
+    "forecast_year": 2028,
+    "eligible_patients_by_month": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50],
+    "access_share": 0.5,
+    "duration_months": 7,
+    "dose_unit_label": "таблетка по 300 мг",
+    "dose_units": 2,
+    "administrations_per_month": 60,
+    "scenarios": {
+      "low": {"launch_month": "2028-07", "prescription_share": 0.1, "net_price_per_pack_rub": 80000},
+      "base": {"launch_month": "2028-04", "prescription_share": 0.2, "net_price_per_pack_rub": 120000},
+      "high": {"launch_month": "2028-01", "prescription_share": 0.3, "net_price_per_pack_rub": 160000}
+    },
+    "sources": {
+      "fda-approval-2025": {
+        "title": "FDA · одобрение рукапариба при BRCA-мутированном мКРРПЖ",
+        "locator": "https://www.fda.gov/drugs/cancer-approvals/fda-grants-regular-approval-rucaparib-metastatic-castration-resistant-prostate-cancer",
+        "event_date": "2025-12-17"
+      }
+    },
+    "evidence": {
+      "cohort_label": {"status": "sourced", "source_ids": ["fda-approval-2025"]},
+      "dose_units": {"status": "sourced", "source_ids": ["fda-approval-2025"]},
+      "eligible_patients_by_month": {"status": "assumption", "note": "Условные 600 пациентов в год для тестового сценария."},
+      "duration_months": {"status": "assumption", "note": "Фиксированная длительность для демонстрации."},
+      "administrations_per_month": {"status": "assumption", "source_ids": ["fda-approval-2025"], "note": "Два приёма в день, пересчитанные на условный 30-дневный месяц."}
+    }
+  },
+  "use_routerai": false
+}

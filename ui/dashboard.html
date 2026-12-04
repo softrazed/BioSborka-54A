@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>МедРадар · перспективные молекулы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <script type="module" src="/assets/dashboard.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="МедРадар · главная"><img class="brand-icon" src="/assets/logo.svg" alt="" width="42" height="42"><span class="brand-name"><b>Мед</b>Радар</span></a>
+    <nav class="nav-tabs" aria-label="Основная навигация">
+       <button class="nav-tab active" type="button" data-tab="release" aria-pressed="true">Карточки препаратов</button>
+      <button class="nav-tab" type="button" data-tab="dossiers" aria-pressed="false">Досье кандидатов</button>
+      <button class="nav-tab" type="button" data-tab="methodology" aria-pressed="false">Проверяемость</button>
+      <button class="nav-tab account-tab" type="button" data-tab="account" aria-pressed="false">Личный кабинет <span id="notificationBadge" hidden></span></button>
+    </nav>
+  </header>
+  <main class="page">
+    <section class="tab-panel" id="tab-release">
+      <header class="section-head release-heading">
+       <div><h1>Карточки препаратов</h1></div>
+      </header>
+       <div class="release-context"><span id="releaseUpdated">—</span></div>
+        <div class="release-overview" aria-label="Обзор базы"><div><span>В выпуске</span><strong id="releaseCount">—</strong></div><div><span>В базе</span><strong id="releaseStudyCount">—</strong></div></div>
+        <div class="release-toolbar"><h2>Кандидаты</h2><label class="release-search"><span class="visually-hidden">Поиск в выпуске</span><input id="releaseSearch" type="search" placeholder="Поиск…"></label></div>
+        <div id="releaseCards" aria-live="polite" aria-busy="false"></div>
+       <details class="calc-panel release-events-details">
+         <summary>Показать события, на основании которых обновились карточки</summary>
+       <form class="filter-bar" id="eventFilters">
+        <label>Поиск<input id="evQ" type="search" placeholder="Препарат, показание, спонсор…"></label>
+        <label>Период с<input id="evFrom" type="date"></label>
+        <label>Период по<input id="evTo" type="date"></label>
+        <label>Тип события<select id="evType"><option value="">Все события</option><option value="study_registered">Исследование зарегистрировано</option><option value="study_started">Исследование началось</option><option value="study_planned">Исследование запланировано</option><option value="results_posted">Опубликованы результаты</option><option value="study_stopped">Исследование остановлено</option><option value="registry_updated">Запись обновлена</option></select></label>
+        <button class="btn primary" type="submit">Применить</button>
+       </form>
+       <div id="eventsWrap" aria-live="polite" aria-busy="false"></div>
+       </details>
+      <details class="calc-panel release-coverage" id="releaseStats">
+        <summary>База и история загрузок</summary>
+        <div class="stats-row">
+          <article class="stat-card"><span>Исследований</span><strong id="st-studies">—</strong></article>
+          <article class="stat-card"><span>Событий</span><strong id="st-events">—</strong></article>
+          <article class="stat-card"><span>Последний срез</span><strong class="small" id="st-snapshot">—</strong></article>
+        </div>
+        <div id="snapshotsWrap" aria-live="polite"></div>
+      </details>
+    </section>
+    <section class="tab-panel" id="tab-dossiers" hidden>
+      <div class="section-head"><h1>Досье кандидатов</h1></div>
+      <section class="calc-panel search-panel" aria-labelledby="studySearchTitle">
+        <h2 id="studySearchTitle">Поиск по исследованиям</h2>
+        <form id="candidateSearch">
+          <label>Молекула, показание, спонсор или ID<input id="dSearch" name="q" type="search" maxlength="500" placeholder="Например, pembrolizumab"></label>
+          <div class="search-filters">
+            <label>Фаза<select name="phase"><option value="">Любая фаза</option><option value="EARLY_PHASE1">Ранняя I</option><option value="PHASE1">I</option><option value="PHASE2">II</option><option value="PHASE3">III</option><option value="PHASE4">IV</option><option value="NA">Не применимо</option></select></label>
+            <label>Площадки<select name="geography"><option value="">Любая страна</option><option value="US">США</option><option value="RU">Россия</option><option value="JP">Япония</option><option value="CN">Китай</option></select></label>
+            <label>Год начала от<input name="start_year" type="number" min="1900" max="2100" inputmode="numeric" placeholder="1900"></label>
+            <label>Год начала до<input name="end_year" type="number" min="1900" max="2100" inputmode="numeric" placeholder="2100"></label>
+          </div>
+          <div class="search-actions"><button class="btn primary" type="submit">Найти</button><button class="btn" type="reset">Сбросить</button></div>
+        </form>
+      </section>
+      <div id="searchResults" aria-live="polite" aria-busy="false" hidden></div>
+      <div class="dossier-workspace" id="featuredWorkspace">
+        <aside class="workspace-side candidates-side"><div class="side-heading"><h2>Топ-10 кандидатов</h2></div><div id="candidateRail" aria-live="polite" aria-busy="false"></div></aside>
+        <div class="workspace-report" id="featuredWrap" aria-live="polite" aria-busy="false"><p class="empty">Выберите кандидата из списка.</p></div>
+         <aside class="workspace-side report-side" hidden><div class="side-heading"><span class="eyebrow">Отчёт</span><h2>Навигация</h2></div><nav id="reportRail" aria-label="Разделы отчёта"><button class="is-active" data-report-target="top">Карточка препарата</button><button data-report-target="cohort">Когорта пациентов</button><button data-report-target="drug">Препарат и схема</button><button data-report-target="evidence">Клинические данные</button><button data-report-target="rf_demand">Расчёт РФ</button><button data-report-target="product_hypothesis">Условия решения</button><button data-report-target="sources">Источники и даты</button></nav></aside>
+      </div>
+    </section>
+    <section class="tab-panel" id="tab-methodology" hidden>
+      <header class="section-head">
+        <div><h1>Проверяемость</h1></div>
+        <a class="btn" href="/docs">Документация API ↗</a>
+      </header>
+      <div class="meth-grid evidence-guide">
+        <article class="meth-card"><h2>Цитаты и даты</h2><p>Выделенная фраза открывает исходное поле и точную цитату. Для каждой записи отдельно хранятся дата события, публикации в реестре и загрузки в МедРадар.</p></article>
+        <article class="meth-card"><h2>Индекс отбора карточек</h2><p>Это расчёт по правилам программы, а не оценка нейросети. Итог: <strong>65% клинического сигнала + 35% полноты записи</strong>. Он задаёт очередь просмотра, но не вероятность успеха препарата.</p></article>
+        <article class="meth-card"><h2>Клинический сигнал: до 75 баллов</h2><ul><li>II фаза, включая совмещённую I/II: +30; только I фаза: +15.</li><li>Статус: набор идёт +15; активно, набор закрыт +8; завершено +5.</li><li>Результаты опубликованы: +15; размер группы от 100 участников: +5.</li><li>Лекарственное вмешательство: +10.</li><li>Остановлено, отозвано или приостановлено: −40; такие исследования исключаются из топа.</li></ul></article>
+        <article class="meth-card"><h2>Полнота записи: 8 проверок</h2><p>Каждая заполненная позиция даёт 1/8 полноты (12,5 п.п.): критерии отбора, первичные конечные точки, численные результаты, безопасность по группам, связанные публикации, дата публикации результатов, препарат и численность участников.</p></article>
+        <article class="meth-card"><h2>Как получается итог</h2><p><code>индекс = клинический сигнал × 0,65 + полнота (%) × 0,35</code>. Например, сигнал 70 и полнота 75% дают <strong>71,75 из 100</strong>, в карточке — 71,8. Карточки с одинаковым выбранным названием молекулы объединяются. Совмещённая I/II фаза получает те же +30, что и II фаза; отдельный бонус за сочетание в текущем расчёте не добавляется.</p></article>
+        <article class="meth-card"><h2>Что получает нейросеть</h2><p>Для отдельной экспертной оценки предусмотрена шкала 0–5 по 8 критериям: клинические доказательства, безопасность, величина эффекта, неудовлетворённая потребность, экономика и доступность, регуляторный путь, конкуренция, эпидемиология. В запрос передаются карточка кандидата, расчёт экономики, эпидемиология, тренды, рост заболеваемости, конкуренты и веса для выбранного рынка.</p><p>Нейросеть должна вернуть балл и обоснование по каждому критерию, взвешенный вклад, общий балл, уверенность, риски и недостающие данные. Формула: <code>Σ(балл 0–5 × вес) ÷ 5 × 100</code>. Веса каждого рынка в сумме дают 100%.</p></article>
+        <article class="meth-card"><h2>Как устроены веса нейросетевой оценки</h2><p><strong>Россия:</strong> клинические доказательства 18%, безопасность 12%, эффект 15%, потребность 15%, экономика 20%, доступ 10%, конкуренция 6%, эпидемиология 4%.</p><p><strong>Зарубежный рынок:</strong> 30%, 18%, 15%, 12%, 10%, 8%, 4% и 3% соответственно. Для зарубежного рынка выше вес доказательств и безопасности; для России — экономики и доступности.</p></article>
+        <article class="meth-card"><h2>Сценарии расчёта РФ</h2><p>Выручка рассчитывается отдельно по редактируемым допущениям: размер когорты, доступ к терапии, доля назначений, длительность лечения и цена упаковки. Модель показывает сценарии, а не подтверждённый прогноз рынка.</p></article>
+      </div>
+      <section id="official-sources" class="official-sources" aria-labelledby="officialSourcesTitle" tabindex="-1">
+        <div class="section-head"><div><h2 id="officialSourcesTitle">Официальные источники</h2></div></div>
+        <div class="meth-grid">
+          <article class="meth-card"><h3>Международные исследования</h3><p>Протоколы, площадки и опубликованные результаты.</p><a href="https://clinicaltrials.gov/" target="_blank" rel="noopener">ClinicalTrials.gov ↗</a></article>
+          <article class="meth-card"><h3>Япония</h3><p class="source-coverage" data-source-status="umin">Загружаем статус UMIN-CTR.</p><a href="https://center6.umin.ac.jp/cgi-open-bin/ctr_e/index.cgi" target="_blank" rel="noopener">UMIN-CTR ↗</a><a href="https://jrct.niph.go.jp/" target="_blank" rel="noopener">jRCT ↗</a></article>
+          <article class="meth-card"><h3>Китай</h3><p class="source-coverage" data-source-status="chictr">Загружаем статус ChiCTR.</p><a href="https://www.chictr.org.cn/" target="_blank" rel="noopener">ChiCTR ↗</a><a href="https://trialsearch.who.int/" target="_blank" rel="noopener">Поиск WHO ICTRP ↗</a></article>
+          <article class="meth-card"><h3>Россия</h3><p class="source-coverage" data-source-status="minzdrav.trials">Загружаем статус разрешений на исследования.</p><a href="https://grls.rosminzdrav.ru/" target="_blank" rel="noopener">ГРЛС Минздрава России ↗</a></article>
+        </div>
+        <div id="sourceStatusFeedback" aria-live="polite"></div>
+      </section>
+    </section>
+    <section class="tab-panel" id="tab-account" hidden>
+      <div class="section-head"><h1>Личный кабинет</h1></div>
+      <div id="accountSessionStatus" class="form-status" aria-live="polite" hidden></div>
+      <div id="accountLogin" class="account-login calc-panel">
+        <div class="auth-switch" role="group" aria-label="Действия с учётной записью"><button type="button" class="is-active" data-auth-mode="login" aria-pressed="true" aria-controls="loginForm">Войти</button><button type="button" data-auth-mode="register" aria-pressed="false" aria-controls="accountForm">Регистрация</button></div>
+        <form id="loginForm"><h2>Вход</h2><label>Логин<input name="login" required minlength="3" maxlength="80" autocomplete="username" placeholder="anna.ivanova"></label><label>Пароль<input name="password" type="password" required maxlength="200" autocomplete="current-password" placeholder="Ваш пароль"></label><button class="btn primary" type="submit">Войти</button><div class="form-status" role="status"></div></form>
+        <form id="accountForm" hidden><h2>Регистрация</h2><label>Имя<input name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="Анна Иванова"></label><label><span id="registerLoginLabel">Логин</span><input name="login" required minlength="3" maxlength="80" aria-labelledby="registerLoginLabel" pattern="[A-Za-zА-Яа-яЁё0-9_.\-]+" autocomplete="username" aria-describedby="loginHint" placeholder="anna.ivanova"><small id="loginHint" class="muted">Буквы, цифры, точка, дефис или подчёркивание</small></label><label>Пароль<input name="password" type="password" required minlength="8" maxlength="200" autocomplete="new-password" placeholder="Минимум 8 символов"></label><label>Почта (необязательно)<input name="email" type="email" maxlength="200" autocomplete="email" placeholder="anna@example.ru"></label><button class="btn primary" type="submit">Создать кабинет</button><div class="form-status" role="status"></div></form>
+      </div>
+      <div id="accountWorkspace" hidden>
+        <div class="account-summary"><div><h2 id="accountName" tabindex="-1"></h2><p id="accountLoginName" class="muted"></p><p id="accountEmail" class="muted"></p></div><div><strong id="monitorCount">0 / 5</strong><span>мониторингов</span></div><button class="btn" id="accountLogout" type="button">Выйти</button></div>
+        <section class="calc-panel text-monitor"><div class="account-section-head"><h2>Мониторинг из запроса</h2><span class="muted">быстрый способ</span></div><form id="textMonitorForm"><textarea name="text" aria-label="Запрос для мониторинга" rows="3" minlength="10" maxlength="2000" required placeholder="Хочу мониторить pembrolizumab, III фазу, исследования в России и США с 2024 года"></textarea><button class="btn primary" type="submit">Создать мониторинг</button></form></section>
+        <div class="account-main"><section><div class="account-section-head"><h2>Мои мониторинги</h2><button class="btn primary sm" id="newMonitorButton" type="button">Добавить вручную</button></div><div id="monitorList"></div></section><section><div class="account-section-head"><h2>Уведомления</h2><button class="btn sm" id="readNotifications" type="button">Прочитано</button></div><div id="notificationList"></div></section><section id="matchSection" hidden><div class="account-section-head"><h2>Найденные кандидаты</h2></div><div id="matchList"></div></section></div>
+        <dialog class="monitor-modal" id="monitorModal" aria-labelledby="monitorModalTitle"><div class="modal-head"><h2 id="monitorModalTitle">Новый мониторинг</h2><button class="modal-close" id="closeMonitorModal" type="button" aria-label="Закрыть">×</button></div><form id="monitorForm"><input type="hidden" name="id"><label>Название мониторинга<input name="name" required maxlength="80" placeholder="Онкология II–III фазы"></label><label>Молекула или показание<input name="molecule_query" maxlength="200" placeholder="Необязательно"></label><fieldset><legend>Фазы</legend><div class="check-grid"><label><input type="checkbox" name="phases" value="PHASE1"> I</label><label><input type="checkbox" name="phases" value="PHASE2" checked=""> II</label><label><input type="checkbox" name="phases" value="PHASE3" checked=""> III</label><label><input type="checkbox" name="phases" value="PHASE4"> IV</label></div></fieldset><fieldset><legend>География</legend><div class="check-grid"><label><input type="checkbox" name="geographies" value="RU" checked=""> Россия</label><label><input type="checkbox" name="geographies" value="US" checked=""> США</label><label><input type="checkbox" name="geographies" value="CN"> Китай</label><label><input type="checkbox" name="geographies" value="JP"> Япония</label><label><input type="checkbox" name="geographies" value="EU"> Европа</label><label><input type="checkbox" name="geographies" value="OTHER"> Другие</label></div></fieldset><div class="year-grid"><label>Год от<input name="start_year" type="number" min="1900" max="2100"></label><label>Год до<input name="end_year" type="number" min="1900" max="2100"></label></div><h3>Модель РФ</h3><label>Цена упаковки, ₽<input name="price_rub" type="number" min="100" value="40000" required></label><label>Когорта, пациентов<input name="cohort_size" type="number" min="1" value="1000" required></label><div class="year-grid"><label>Доступ, %<input name="access_share" type="number" min="0" max="100" value="60" required></label><label>Назначения, %<input name="prescription_share" type="number" min="0" max="100" value="20" required></label></div><div class="monitor-form-actions"><button class="btn primary" type="submit">Сохранить</button><button class="btn" id="cancelMonitorEdit" type="button">Отмена</button></div><div class="form-status" role="status"></div></form></dialog>
+      </div>
+    </section>
+  </main>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

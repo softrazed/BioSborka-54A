@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Экономическая модель РФ · МедРадар</title>
+  <link rel="stylesheet" href="model.css">
+  <script type="module" src="model.js"></script>
+</head>
+<body>
+  <div class="rf-forecast">
+  <div class="forecast-toolbar">
+      <h2>Расчёт потребности и выручки в РФ</h2>
+      <label class="example-picker">
+        <span>Набор данных</span>
+        <select id="example">
+          <option value="rucaparib">Пример: рукапариб</option>
+          <option value="case-reference">Учебный пример кейса</option>
+          <option value="imported" hidden>Загруженный JSON</option>
+        </select>
+      </label>
+      <label class="button secondary" id="import-label">
+        Загрузить JSON
+        <input id="import" class="visually-hidden" type="file" accept="application/json,.json">
+      </label>
+  </div>
+  <div>
+    <div class="intro">
+      <h3 id="candidate">Прогноз</h3>
+      <p id="candidate-description" hidden>Рукапариб (Rubraca) — противоопухолевый препарат из группы ингибиторов PARP. В примере рассматривается применение при определённой форме рака предстательной железы с мутацией BRCA.</p>
+      <p id="cohort"></p>
+    </div>
+    <p id="status" class="status" role="status" aria-atomic="true">Загружаем пример…</p>
+    <noscript>Для интерактивного расчёта включите JavaScript.</noscript>
+    <div id="workspace" class="workspace" hidden>
+      <section class="annual" aria-labelledby="annual-heading">
+        <div class="section-heading">
+          <h2 id="annual-heading">Годовой прогноз</h2>
+          <button type="button" id="download-result" class="button quiet" disabled>Скачать расчёт</button>
+        </div>
+        <div class="scenarios" id="scenario-cards" role="group" aria-label="Выбор сценария">
+          <button type="button" class="scenario" data-scenario="low" aria-pressed="false"></button>
+          <button type="button" class="scenario" data-scenario="base" aria-pressed="true"></button>
+          <button type="button" class="scenario" data-scenario="high" aria-pressed="false"></button>
+        </div>
+        <p id="annual-context" class="muted annual-context"></p>
+      </section>
+      <aside class="panel parameters" aria-labelledby="parameters-heading">
+        <h2 id="parameters-heading">Параметры расчёта</h2>
+        <form id="inputs" novalidate>
+          <div class="fields two">
+            <label>Год прогноза
+              <input name="forecast_year" type="number" min="1900" max="9999" step="1">
+            </label>
+            <label>Доступ к терапии,&nbsp;%
+              <input name="access_share" type="number" min="0" max="100" step="0.0001">
+            </label>
+          </div>
+          <fieldset class="scenario-inputs">
+            <legend id="scenario-heading">Базовый сценарий</legend>
+            <div class="fields">
+              <label>Месяц запуска в РФ
+                <input name="launch_month" type="month" min="1900-01" max="9999-12" placeholder="ГГГГ-ММ">
+              </label>
+              <label>Доля назначений, %
+                <input name="prescription_share" type="number" min="0" max="100" step="0.0001">
+              </label>
+              <label>Чистая цена упаковки, ₽
+                <input name="net_price_per_pack_rub" type="number" min="0" max="100000000" step="0.01">
+              </label>
+            </div>
+          </fieldset>
+          <details class="input-details">
+            <summary>Когорта и схема лечения</summary>
+            <div class="fields two">
+              <label>Длительность, мес.
+                <input name="duration_months" type="number" min="1" max="120" step="1">
+              </label>
+              <label>Единиц за приём
+                <input name="dose_units" type="number" min="0.000001" max="1000000" step="0.000001">
+              </label>
+              <label>Приёмов в месяц
+                <input name="administrations_per_month" type="number" min="0.000001" max="10000" step="0.000001">
+              </label>
+              <label>Единиц в упаковке
+                <input name="units_per_pack" type="number" min="0.000001" max="1000000" step="0.000001">
+              </label>
+            </div>
+            <p id="dose-unit" class="muted"></p>
+            <h3>Подходящие пациенты по месяцам</h3>
+            <div class="fields months" id="eligible"></div>
+          </details>
+        </form>
+        <div class="parameter-actions">
+          <button type="button" id="download-input" class="button secondary">Скачать параметры</button>
+          <button type="button" id="reset" class="button quiet">Сбросить</button>
+        </div>
+      </aside>
+      <div class="results">
+        <section class="panel chart-panel" aria-labelledby="monthly-heading">
+          <div class="section-heading">
+            <h2 id="monthly-heading">Помесячная потребность</h2>
+            <span id="monthly-scenario" class="muted"></span>
+          </div>
+          <p id="monthly-note" class="muted"></p>
+          <div id="chart" class="chart" aria-hidden="true"></div>
+          <details class="monthly-details">
+            <summary>Показать помесячную таблицу</summary>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Помесячные итоги сценария">
+              <table>
+                <thead><tr>
+                  <th scope="col">Месяц</th>
+                  <th scope="col">Подходят</th>
+                  <th scope="col">Есть доступ</th>
+                  <th scope="col">Начали</th>
+                  <th scope="col">Продолжают</th>
+                  <th scope="col">Упаковки</th>
+                  <th scope="col">Выручка, ₽</th>
+                </tr></thead>
+                <tbody id="monthly-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section class="panel sources" aria-labelledby="sources-heading">
+          <h2 id="sources-heading">Источники и допущения</h2>
+          <div id="source-list"></div>
+          <details>
+            <summary>Показать происхождение параметров</summary>
+            <ul id="evidence-list"></ul>
+          </details>
+        </section>
+        <section class="panel" aria-labelledby="research-heading">
+          <h2 id="research-heading">Данные по рукапарибу</h2>
+          <p class="muted">Клинические публикации и упаковки США. Для расчёта РФ размер когорты, доступ, запуск и чистая цена заданы сценарно.</p>
+          <details>
+            <summary>Источники для проверки в РФ</summary>
+            <ul>
+              <li><a href="https://grls.rosminzdrav.ru/Default.aspx" target="_blank" rel="noopener">ГРЛС</a> — регистрация и инструкции; статус рукапариба в РФ в расчёте не установлен.</li>
+              <li><a href="https://cr.minzdrav.gov.ru/" target="_blank" rel="noopener">Клинические рекомендации Минздрава</a> — стандарт терапии и критерии отбора.</li>
+              <li><a href="https://gco.iarc.who.int/today/en/fact-sheets-populations/643/russian-federation" target="_blank" rel="noopener">IARC / Global Cancer Observatory</a> — общая заболеваемость, без разбивки до этой когорты.</li>
+              <li><a href="https://zakupki.gov.ru/epz/contract/search/results.html" target="_blank" rel="noopener">ЕИС закупок</a> — контракты и закупочные цены; чистая цена производителя по ним не определена.</li>
+            </ul>
+          </details>
+          <div class="parameter-actions">
+            <button type="button" class="button secondary" id="research-snapshot">Срез источников</button>
+            <button type="button" class="button secondary" id="research-live">Обновить источники</button>
+          </div>
+          <p class="muted" id="research-status" role="status"></p>
+          <ul id="research-findings"></ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  </div>
+</body>
+</html>

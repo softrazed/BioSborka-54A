@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "candidate_id": "case-reference",
+  "candidate_name": "Учебный пример Изварино Фарма",
+  "cohort_id": "case-example-eligible",
+  "cohort_label": "Условная когорта из 1 000 подходящих пациентов",
+  "forecast_year": 2028,
+  "eligible_patients_by_month": [150, 150, 150, 150, 150, 150, 100, 0, 0, 0, 0, 0],
+  "access_share": 0.6,
+  "duration_months": 6,
+  "dose_unit_label": "условная единица",
+  "dose_units": 1,
+  "administrations_per_month": 1,
+  "units_per_pack": 1,
+  "scenarios": {
+    "low": {"launch_month": "2028-03", "prescription_share": 0.15, "net_price_per_pack_rub": 32000},
+    "base": {"launch_month": "2028-01", "prescription_share": 0.2, "net_price_per_pack_rub": 40000},
+    "high": {"launch_month": "2028-01", "prescription_share": 0.25, "net_price_per_pack_rub": 48000}
+  },
+  "sources": {
+    "izvarino-case-p8": {
+      "title": "Кейс Изварино Фарма «Радар перспективных лекарственных молекул», с. 8",
+      "locator": "case_info/raw/Кейс_Изварино_Фарма_Радар_перспективных_лекарственных_молекул.pdf#page=8",
+      "event_date": null,
+      "publication_date": null,
+      "retrieved_date": "2026-11-26"
+    }
+  },
+  "evidence": {
+    "cohort_label": {"status": "case_example", "source_ids": ["izvarino-case-p8"], "note": "Все исходные значения примера в кейсе условные."},
+    "forecast_year": {"status": "assumption", "note": "Условный год для демонстрации расчёта."},
+    "eligible_patients_by_month": {"status": "assumption", "source_ids": ["izvarino-case-p8"], "note": "Годовой итог 1 000 указан в кейсе. Условное распределение с января по июль позволяет всем пациентам завершить шестимесячный курс в том же году."},
+    "access_share": {"status": "case_example", "source_ids": ["izvarino-case-p8"]},
+    "duration_months": {"status": "case_example", "source_ids": ["izvarino-case-p8"]},
+    "dose_units": {"status": "assumption", "source_ids": ["izvarino-case-p8"], "note": "Условные единицы воспроизводят одну упаковку в месяц."},
+    "administrations_per_month": {"status": "assumption", "source_ids": ["izvarino-case-p8"], "note": "Условные единицы воспроизводят одну упаковку в месяц."},
+    "units_per_pack": {"status": "assumption", "source_ids": ["izvarino-case-p8"], "note": "Условные единицы воспроизводят одну упаковку в месяц."},
+    "scenarios.low.launch_month": {"status": "assumption", "note": "Демонстрация запуска в неполный год."},
+    "scenarios.low.prescription_share": {"status": "assumption", "note": "Параметр низкого сценария."},
+    "scenarios.low.net_price_per_pack_rub": {"status": "assumption", "note": "Параметр низкого сценария."},
+    "scenarios.base.launch_month": {"status": "assumption", "note": "Запуск с января для сверки с годовым итогом кейса."},
+    "scenarios.base.prescription_share": {"status": "case_example", "source_ids": ["izvarino-case-p8"]},
+    "scenarios.base.net_price_per_pack_rub": {"status": "case_example", "source_ids": ["izvarino-case-p8"]},
+    "scenarios.high.launch_month": {"status": "assumption", "note": "Запуск с января."},
+    "scenarios.high.prescription_share": {"status": "assumption", "note": "Параметр высокого сценария."},
+    "scenarios.high.net_price_per_pack_rub": {"status": "assumption", "note": "Параметр высокого сценария."}
+  }
+}

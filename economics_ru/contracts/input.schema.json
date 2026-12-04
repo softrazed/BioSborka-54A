@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Economics RU input v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "candidate_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "candidate_name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "cohort_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "cohort_label": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "forecast_year": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 9999
+    },
+    "eligible_patients_by_month": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000000
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "access_share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "At most 6 decimal places; enforced by the calculation engine."
+    },
+    "duration_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120
+    },
+    "dose_unit_label": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "dose_units": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000000,
+      "description": "At most 6 decimal places; enforced by the calculation engine."
+    },
+    "administrations_per_month": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 10000,
+      "description": "At most 6 decimal places; enforced by the calculation engine."
+    },
+    "units_per_pack": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1000000,
+      "description": "At most 6 decimal places; enforced by the calculation engine."
+    },
+    "scenarios": {
+      "type": "object",
+      "properties": {
+        "low": {
+          "$ref": "#/$defs/scenario"
+        },
+        "base": {
+          "$ref": "#/$defs/scenario"
+        },
+        "high": {
+          "$ref": "#/$defs/scenario"
+        }
+      },
+      "required": [
+        "low",
+        "base",
+        "high"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "cohort_label": {
+          "$ref": "#/$defs/evidence"
+        },
+        "forecast_year": {
+          "$ref": "#/$defs/evidence"
+        },
+        "eligible_patients_by_month": {
+          "$ref": "#/$defs/evidence"
+        },
+        "access_share": {
+          "$ref": "#/$defs/evidence"
+        },
+        "duration_months": {
+          "$ref": "#/$defs/evidence"
+        },
+        "dose_units": {
+          "$ref": "#/$defs/evidence"
+        },
+        "administrations_per_month": {
+          "$ref": "#/$defs/evidence"
+        },
+        "units_per_pack": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.low.launch_month": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.low.prescription_share": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.low.net_price_per_pack_rub": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.base.launch_month": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.base.prescription_share": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.base.net_price_per_pack_rub": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.high.launch_month": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.high.prescription_share": {
+          "$ref": "#/$defs/evidence"
+        },
+        "scenarios.high.net_price_per_pack_rub": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "candidate_id",
+    "candidate_name",
+    "cohort_id",
+    "cohort_label",
+    "forecast_year",
+    "eligible_patients_by_month",
+    "access_share",
+    "duration_months",
+    "dose_unit_label",
+    "dose_units",
+    "administrations_per_month",
+    "units_per_pack",
+    "scenarios"
+  ],
+  "$defs": {
+    "scenario": {
+      "type": "object",
+      "properties": {
+        "launch_month": {
+          "type": "string",
+          "pattern": "^(19[0-9]{2}|[2-9][0-9]{3})-(0[1-9]|1[0-2])$"
+        },
+        "prescription_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "At most 6 decimal places; enforced by the calculation engine."
+        },
+        "net_price_per_pack_rub": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000,
+          "description": "At most 2 decimal places; enforced by the calculation engine."
+        }
+      },
+      "required": [
+        "launch_month",
+        "prescription_share",
+        "net_price_per_pack_rub"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "event_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "retrieved_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "title",
+        "locator"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "sourced",
+            "case_example",
+            "assumption",
+            "missing",
+            "conflicting",
+            "unavailable"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "sourced",
+              "case_example",
+              "conflicting"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_ids"
+        ],
+        "properties": {
+          "source_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}

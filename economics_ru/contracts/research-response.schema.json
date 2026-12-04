@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Economics candidate research response v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "needs_input"
+      ]
+    },
+    "draft": {
+      "type": "object",
+      "properties": {
+        "schema_version": {},
+        "candidate_id": {},
+        "candidate_name": {},
+        "cohort_id": {},
+        "cohort_label": {},
+        "sources": {},
+        "evidence": {},
+        "scenarios": {}
+      },
+      "required": [
+        "schema_version",
+        "candidate_id",
+        "candidate_name",
+        "cohort_id",
+        "cohort_label",
+        "sources",
+        "evidence",
+        "scenarios"
+      ],
+      "additionalProperties": true
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "source_checks": {
+      "type": "object",
+      "properties": {
+        "clinicaltrials": {
+          "$ref": "#/$defs/check"
+        },
+        "dailymed": {
+          "$ref": "#/$defs/check"
+        },
+        "pubmed": {
+          "$ref": "#/$defs/check"
+        },
+        "routerai": {
+          "$ref": "#/$defs/check"
+        }
+      },
+      "required": [
+        "clinicaltrials",
+        "dailymed",
+        "pubmed",
+        "routerai"
+      ],
+      "additionalProperties": false
+    },
+    "blocking_fields": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "web_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "When ready, matches result.schema.json."
+    }
+  },
+  "required": [
+    "schema_version",
+    "status",
+    "draft",
+    "findings",
+    "source_checks",
+    "blocking_fields",
+    "web_summary",
+    "result"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "const": "ready"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "result": {
+        "type": "object"
+      },
+      "blocking_fields": {
+        "maxProperties": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "result": {
+        "type": "null"
+      },
+      "blocking_fields": {
+        "minProperties": 1
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "locator": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "event_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "retrieved_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      },
+      "required": [
+        "title",
+        "locator"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "clinical_trial",
+            "market_packages",
+            "publication_lead",
+            "web_lead"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "source_id",
+        "source",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "found",
+            "not_found",
+            "unavailable",
+            "skipped",
+            "not_configured"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "count",
+        "note"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "calculation": {
+    "params": {
+      "cohort_size": 600,
+      "access_share": 0.5,
+      "prescription_share": 0.2,
+      "months_per_patient": 7,
+      "packs_per_month": 1,
+      "price_rub": 120000,
+      "launch_year": 2028,
+      "valuation_year": 2026,
+      "discount_rate": 0.15,
+      "annual_patient_growth_rate": 0.05
+    },
+    "currency": "RUB",
+    "model": "pipeline.economics.compute",
+    "formula": "600 пациентов × 50% доступ × 20% доля = 60 пациентов; × 7 мес × 1 уп/мес = 420 упаковок; × 120 000 ₽ = 50.4 млн ₽",
+    "parameters": {
+      "cohort_size": 600,
+      "access_share": 0.5,
+      "prescription_share": 0.2,
+      "months_per_patient": 7,
+      "packs_per_month": 1,
+      "price_rub": 120000,
+      "launch_year": 2028,
+      "valuation_year": 2026,
+      "discount_rate": 0.15,
+      "annual_patient_growth_rate": 0.05
+    },
+    "annual_forecast": [
+      {
+        "year": 2028,
+        "revenue_rub": 50400000,
+        "present_value_rub": 38109641
+      },
+      {
+        "year": 2029,
+        "revenue_rub": 52920000,
+        "present_value_rub": 34795759
+      },
+      {
+        "year": 2030,
+        "revenue_rub": 55566000,
+        "present_value_rub": 31770041
+      },
+      {
+        "year": 2031,
+        "revenue_rub": 58344300,
+        "present_value_rub": 29007429
+      },
+      {
+        "year": 2032,
+        "revenue_rub": 61261515,
+        "present_value_rub": 26485044
+      }
+    ],
+    "five_year_npv": 160167914,
+    "annual_patient_growth_rate": 0.05,
+    "scenarios": {
+      "low": {
+        "revenue": 20160000,
+        "revenue_mln_rub": 20.16,
+        "launch_year": 2030,
+        "annual_forecast": [
+          {
+            "year": 2030,
+            "revenue_rub": 20160000,
+            "present_value_rub": 11526545
+          },
+          {
+            "year": 2031,
+            "revenue_rub": 21168000,
+            "present_value_rub": 10524237
+          },
+          {
+            "year": 2032,
+            "revenue_rub": 22226400,
+            "present_value_rub": 9609086
+          },
+          {
+            "year": 2033,
+            "revenue_rub": 23337720,
+            "present_value_rub": 8773513
+          },
+          {
+            "year": 2034,
+            "revenue_rub": 24504606,
+            "present_value_rub": 8010599
+          }
+        ],
+        "npv_5y": 48443980
+      },
+      "base": {
+        "revenue": 50400000,
+        "revenue_mln_rub": 50.4,
+        "launch_year": 2028,
+        "annual_forecast": [
+          {
+            "year": 2028,
+            "revenue_rub": 50400000,
+            "present_value_rub": 38109641
+          },
+          {
+            "year": 2029,
+            "revenue_rub": 52920000,
+            "present_value_rub": 34795759
+          },
+          {
+            "year": 2030,
+            "revenue_rub": 55566000,
+            "present_value_rub": 31770041
+          },
+          {
+            "year": 2031,
+            "revenue_rub": 58344300,
+            "present_value_rub": 29007429
+          },
+          {
+            "year": 2032,
+            "revenue_rub": 61261515,
+            "present_value_rub": 26485044
+          }
+        ],
+        "npv_5y": 160167914
+      },
+      "high": {
+        "revenue": 94500000,
+        "revenue_mln_rub": 94.5,
+        "launch_year": 2027,
+        "annual_forecast": [
+          {
+            "year": 2027,
+            "revenue_rub": 94500000,
+            "present_value_rub": 82173913
+          },
+          {
+            "year": 2028,
+            "revenue_rub": 99225000,
+            "present_value_rub": 75028355
+          },
+          {
+            "year": 2029,
+            "revenue_rub": 104186250,
+            "present_value_rub": 68504151
+          },
+          {
+            "year": 2030,
+            "revenue_rub": 109395563,
+            "present_value_rub": 62547268
+          },
+          {
+            "year": 2031,
+            "revenue_rub": 114865341,
+            "present_value_rub": 57108375
+          }
+        ],
+        "npv_5y": 345362062
+      }
+    },
+    "source_status": "scenario_assumptions_unverified",
+    "npv_5y_rub": 160167914,
+    "revenue_rub": 50400000,
+    "revenue_mln_rub": 50.4,
+    "patients_treated": 60,
+    "packs_per_year": 420,
+    "npv_5y": 160167914
+  },
+  "ai_analysis": {
+    "summary": "Базовый расчёт предполагает выручку 50,4 млн ₽ в 2028 году и пятилетнюю NPV 160,2 млн ₽. Все результаты основаны на заданных модельных допущениях.",
+    "growth_drivers": [
+      "Расчётный рост годовой выручки на 5% заложен как допущение по росту числа пациентов: с 50,4 млн ₽ в 2028 году до 61,3 млн ₽ в 2032 году.",
+      "Базовая оценка предполагает 60 пациентов, 420 упаковок в год и цену 120 000 ₽ за упаковку."
+    ],
+    "scenario_comparison": "Модельные сценарии дают выручку первого года 20,16 млн ₽ при запуске в 2030 году (низкий), 50,4 млн ₽ при запуске в 2028 году (базовый) и 94,5 млн ₽ при запуске в 2027 году (высокий). Пятилетняя NPV: 48,4 млн ₽, 160,2 млн ₽ и 345,4 млн ₽ соответственно.",
+    "sensitivity": [
+      "Расчёт зависит от размера когорты, доли доступа и доли назначений, длительности терапии, количества упаковок в месяц и цены.",
+      "Срок запуска влияет на пятилетний горизонт прогноза и NPV; модель также применяет ставку дисконтирования 15% и годовой рост числа пациентов 5%."
+    ],
+    "risks": [
+      "Допущения о когорте, доступе, назначениях, длительности лечения, цене и сроках запуска не подтверждены представленными данными.",
+      "Рост выручки на 5% отражает параметр модели и не подтверждает фактический рост рынка.",
+      "Значения выручки и NPV являются результатами сценарного расчёта, а не подтверждённым коммерческим прогнозом."
+    ],
+    "conclusion": "Интерпретировать оценку следует как условный сценарный ориентир: базовые 50,4 млн ₽ выручки в первый год и 160,2 млн ₽ пятилетней NPV действуют при заданных допущениях. Подтверждённый рыночный рост из расчёта установить нельзя.",
+    "data_status": "assumptions_only"
+  }
+}\n
